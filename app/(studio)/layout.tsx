@@ -1,0 +1,13 @@
+import { Footer, Header } from "../../components/studio/Shell";
+import "./studio.css";
+
+export default function StudioLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="studio-site">
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <Header />
+      <main id="main-content" tabIndex={-1}>{children}</main>
+      <Footer />
+    </div>
+  );
+}
