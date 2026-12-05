@@ -9,7 +9,6 @@ import {articleHref,homeJournal,homeServices,homeWork,portfolio,projectHref,stud
 import {materialSamples,stages} from "../../lib/exhibition";
 import {photos} from "../../lib/photos";
 import Drawing from "../../components/studio/Drawing";
-import Reveal from "../../components/studio/Reveal";
 
 export const metadata:Metadata={title:{absolute:"AERIE — Beyond Space. Beyond Form."},alternates:{canonical:"/"}};
 
@@ -109,6 +108,5 @@ export default function Home(){
         </div>
       </div>
     </section>
-    <Reveal />
   </>;
 }

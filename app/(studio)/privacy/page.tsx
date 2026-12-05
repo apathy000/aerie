@@ -6,7 +6,7 @@ const description = "How AERIE handles the information you share through its inq
 export const metadata: Metadata = { title: "Privacy", description, alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
-  return <div className="interior-page privacy-page reading-page">
+  return <div className="interior-page privacy-page reading-page" data-page-motion>
     <PageIntro label="Privacy" description={description}>Your <em>information.</em></PageIntro>
     <div className="frame article-body prose">
       <section><h2>Information you share</h2><p>The inquiry form asks for your name, email, and the details you choose to share about your project. The consultation also asks for project type, preferred style, interior atmosphere, materials, size, budget and location. A related project or service may be included when you arrive from a project or service page.</p></section>

@@ -8,7 +8,7 @@ const description="Architectural design, interiors, landscape and visualization,
 export const metadata:Metadata={title:"Services",description,alternates:{canonical:"/services"}};
 
 export default function ServicesPage(){
-  return <div className="interior-page services-page">
+  return <div className="interior-page services-page" data-page-motion>
     <PageIntro label="Services" description={description}>Ways to <em>work together.</em></PageIntro>
     <nav className="frame service-index" aria-label="Browse services">
       <ul>{services.map(service => <li key={service.name}>
@@ -24,8 +24,8 @@ export default function ServicesPage(){
           <Link className="text-link" href={`/contact?service=${encodeURIComponent(service.name)}`}>Inquire about {service.name.toLowerCase()}</Link>
         </div>
         {service.photo
-          ? <div className="service-illustration"><Photo {...service.photo} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
-          : <div className="service-illustration service-linework"><Drawing plan={index % 2 === 0 && index !== 6} /></div>}
+          ? <div className="service-illustration" data-reveal><Photo {...service.photo} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
+          : <div className="service-illustration service-linework" data-reveal><Drawing plan={index % 2 === 0 && index !== 6} /></div>}
       </section>)}
     </div>
   </div>;

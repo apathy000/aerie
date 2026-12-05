@@ -22,7 +22,7 @@ export default async function ContactPage({ searchParams }: Props) {
     ...(typeof service === "string" && specialties.includes(service) && { service }),
   };
 
-  return <div className="interior-page contact-page">
+  return <div className="interior-page contact-page" data-page-motion>
     <PageIntro label="Contact" description={unavailable ? "For project and studio inquiries." : description}>Talk to <em>the studio.</em></PageIntro>
     <div className="frame interior-contact-grid">
       <div>
@@ -42,7 +42,7 @@ export default async function ContactPage({ searchParams }: Props) {
           </section>
         </>}
       </div>
-      <figure className="contact-portrait">
+      <figure className="contact-portrait" data-reveal>
         <div className="interior-image"><Photo {...contactPhoto} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
         <figcaption>Horizon Retreat · Architectural concept</figcaption>
       </figure>

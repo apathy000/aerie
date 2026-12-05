@@ -247,3 +247,28 @@
   .interior-page .project-feature { grid-column: auto; }
   .interior-page .related-projects > div { grid-template-columns: minmax(0,1fr); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-motion] { --editorial-ease: cubic-bezier(.2,.65,.3,1); }
+
+  [data-page-motion] .page-intro,
+  [data-page-motion] [data-reveal].is-in {
+    animation: editorial-enter .42s var(--editorial-ease) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  [data-page-motion] :is(.sample-plane, .gallery-modal .gallery-image) img {
+    animation: editorial-swap .32s var(--editorial-ease);
+  }
+
+  [data-page-motion] .gallery-modal .gallery-image { animation: none; }
+
+  [data-page-motion] :is(.filters button, .process-index a, .project-palette a, .material-index label) {
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+}
+
+@keyframes editorial-swap {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}

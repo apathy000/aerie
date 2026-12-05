@@ -24,7 +24,7 @@ export default function ProjectViews({ views, notes }: { views: readonly View[];
 
   return <section className="project-views" aria-label="Project reference images">
     {views.map((view, i) => <article className="project-view-row" data-lead={i === 0} key={view.src}>
-      <figure className="project-view" data-lead={i === 0}>
+      <figure className="project-view" data-lead={i === 0} data-reveal>
         <div className="gallery-image">
           <Photo {...view} sizes={i === 0 ? "(max-width: 1100px) 89vw, 1000px" : "(max-width: 680px) calc(100vw - 44px), 470px"} slot={i === 0 ? "cover" : "illustration"} />
         </div>
@@ -50,7 +50,7 @@ export default function ProjectViews({ views, notes }: { views: readonly View[];
           <button type="button" className="button button-light" onClick={() => dialog.current?.close()}>Close gallery</button>
         </div>
         <figure>
-          <div className="gallery-image"><Photo {...views[index]} slot={index === 0 ? "cover" : "illustration"} sizes="(max-width: 1100px) 89vw, 1000px" /></div>
+          <div className="gallery-image"><Photo key={views[index].src} {...views[index]} slot={index === 0 ? "cover" : "illustration"} sizes="(max-width: 1100px) 89vw, 1000px" /></div>
           <figcaption aria-live="polite">{index + 1} / {views.length} · {views[index].caption}</figcaption>
         </figure>
       </>}

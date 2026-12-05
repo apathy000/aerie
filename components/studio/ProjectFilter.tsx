@@ -19,7 +19,7 @@ export default function ProjectFilter(){
     </div>
     <p className="sr-only" role="status">{total} {total === 1 ? "project" : "projects"} shown</p>
     <div className="project-grid" aria-label="Concept project collection">
-    {showFeature && <article className="project-feature">
+    {showFeature && <article className="project-feature" data-reveal>
       <div className="interior-image"><Photo src={feature.image} alt={feature.alt} sizes="(max-width: 680px) calc(100vw - 44px), 49vw" slot="modelFeature" /></div>
       <div className="project-feature-copy">
         <p className="eyebrow">{feature.type} · Concept</p>
@@ -31,7 +31,7 @@ export default function ProjectFilter(){
         </div>
       </div>
     </article>}
-      {shown.map(project => <article className="editorial-card" data-project={project.slug} key={project.slug}>
+      {shown.map(project => <article className="editorial-card" data-project={project.slug} data-reveal key={project.slug}>
         <Link href={projectHref(project)} className="card-link">
           <div className="card-copy">
             <p className="eyebrow">{project.type} · Concept</p>

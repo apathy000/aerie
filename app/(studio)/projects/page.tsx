@@ -6,7 +6,7 @@ const description = "Eight fictional concept studies in architecture, interiors 
 export const metadata: Metadata = { title: "Projects", description, alternates: { canonical: "/projects" } };
 
 export default function ProjectsPage() {
-  return <div className="interior-page projects-page">
+  return <div className="interior-page projects-page" data-page-motion>
     <PageIntro label="Projects" description="Fictional concept studies in architecture, interiors and landscape.">Selected <em>work.</em></PageIntro>
     <section className="frame project-list" aria-label="Projects"><h2 className="sr-only">Browse the portfolio</h2><ProjectFilter /></section>
   </div>;

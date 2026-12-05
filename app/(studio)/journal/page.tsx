@@ -9,10 +9,10 @@ export const metadata: Metadata = { title: "Journal", description, alternates: {
 
 export default function JournalPage() {
   const [lead, ...rest] = articles;
-  return <div className="interior-page journal-page">
+  return <div className="interior-page journal-page" data-page-motion>
     <PageIntro label="Journal" description={description}>Notes from <em>the studio.</em></PageIntro>
     <div className="frame journal-list">
-      <article className="journal-lead">
+      <article className="journal-lead" data-reveal>
         <Link href={articleHref(lead)} className="journal-lead-link">
           <div className="interior-image"><Photo src={lead.image} alt={lead.alt} sizes="(max-width: 680px) calc(100vw - 44px), 49vw" slot="feature" /></div>
           <div className="journal-lead-copy">
@@ -25,7 +25,7 @@ export default function JournalPage() {
       </article>
       <section className="journal-more" aria-labelledby="more-stories">
         <h2 id="more-stories">More from the journal</h2>
-        <div className="card-grid">{rest.map(article => <ArticleCard key={article.slug} article={article} />)}</div>
+        <div className="card-grid">{rest.map((article, index) => <ArticleCard key={article.slug} article={article} reveal={index % 3} />)}</div>
       </section>
     </div>
   </div>;

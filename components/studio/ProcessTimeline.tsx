@@ -72,7 +72,7 @@ export default function ProcessTimeline(){
     </div>
     <ol className="process-stages" ref={list}>
       {stages.map((stage, i) => <li key={stage.name} id={`stage-${i+1}`}>
-        <div className="process-copy">
+        <div className="process-copy" data-reveal>
           <h2>{stage.name}</h2>
           <p>{stage.text}</p>
           <p className="process-output"><strong>Output</strong> {stage.result}</p>

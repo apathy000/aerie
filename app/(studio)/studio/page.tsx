@@ -18,17 +18,17 @@ const workingPrinciples = [
 ] as const;
 
 export default function StudioPage(){
-  return <div className="interior-page studio-page">
+  return <div className="interior-page studio-page" data-page-motion>
     <div className="frame studio-opening">
       <PageIntro label="Studio" description={studioDescription}>Look closely. <em>Build with care.</em></PageIntro>
-      <figure className="studio-photograph"><div><Photo {...studioOpeningPhoto} sizes="(max-width: 680px) calc(100vw - 44px), 46vw" slot="feature" /></div><figcaption>Light on concrete · Interior reference</figcaption></figure>
+      <figure className="studio-photograph" data-reveal><div><Photo {...studioOpeningPhoto} sizes="(max-width: 680px) calc(100vw - 44px), 46vw" slot="feature" /></div><figcaption>Light on concrete · Interior reference</figcaption></figure>
       <div className="prose"><p className="eyebrow">Design manifesto</p><h2>Clarity in <em>the everyday.</em></h2><p>Architecture starts with the life around it. We pay attention to a sheltered place to stop, a view found while moving, and the feel of a surface at the end of the day.</p><p>Our aim is to translate those observations into buildings and interiors with clear plans and materials that can age and be repaired.</p><Link href="/process" className="text-link">Explore our methodology</Link></div>
     </div>
-    <section className="dark-band"><div className="frame section editorial-split studio-principles">
+    <section className="dark-band"><div className="frame section editorial-split studio-principles" data-reveal>
       <div><p className="eyebrow">Sustainability principles</p><h2>Think in <em>longer spans.</em></h2></div>
       <div className="service-list">{principles.map(([title,body])=><section key={title}><h3>{title}</h3><p>{body}</p></section>)}</div>
     </div></section>
-    <section className="frame section studio-working">
+    <section className="frame section studio-working" data-reveal>
       <div className="section-heading"><h2>How we <em>work.</em></h2><Link href="/contact" className="text-link">Discuss a project</Link></div>
       <ol>{workingPrinciples.map(([title, text], i) => <li key={title}>
         <span className="eyebrow" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p>
