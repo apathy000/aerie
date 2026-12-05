@@ -240,7 +240,7 @@ html:has(.studio-site) { background:#f2eee8; }
 .exhibition-menu-inner nav a .eyebrow { font-family:var(--ui); }
 .menu-preview { position:relative;align-self:center;aspect-ratio:1/1.1;overflow:hidden;background:#343633; }
 .menu-preview img { object-fit:cover;animation:edition-reveal .45s cubic-bezier(.2,.6,.2,1) both; }
-@keyframes edition-reveal { from{clip-path:inset(0 0 8% 0);opacity:.45;}to{clip-path:inset(0);opacity:1;} }
+@keyframes edition-reveal { from { opacity: .65; } to { opacity: 1; } }
 
 .exhibition-opening { color:#f6f0e6;background:#22251f;min-height:clamp(650px,85svh,870px); }
 .exhibition-opening .hero-photo img { filter:brightness(.67) saturate(.78); }
@@ -339,11 +339,6 @@ html:has(.studio-site) { background:#f2eee8; }
 .service-illustration img { object-fit:cover; }
 .service-drawing { width:min(14rem,60%);color:#796a55;margin-top:1.2rem; }
 .service-drawing svg { width:100%; }
-@supports (animation-timeline:view()) {
-  .service-drawing g path { stroke-dasharray:1;animation:draw-line linear both;animation-timeline:view();animation-range:entry 2% cover 33%; }
-  .home-projects .card-photo,.service-illustration { animation:edition-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%; }
-}
-@keyframes draw-line { from{stroke-dashoffset:1;} to{stroke-dashoffset:0;} }
 .process-exhibition { padding-bottom:clamp(64px,10vw,140px); }
 .process-tools { display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-block:1px solid var(--line);padding:1rem 0; }
 .process-jump { display:flex;flex-wrap:wrap;gap:.4rem; }
@@ -485,8 +480,6 @@ html:has(.studio-site) { background:#f2eee8; }
 }
 @media(prefers-reduced-motion:reduce){
   .timeline-visual { position:relative; }
-  .service-drawing g path { animation:none;stroke-dasharray:none; }
-  .home-projects .card-photo,.service-illustration { animation:none; }
   .hero-build-button[data-untouched="true"] { animation:none; }
 }
 .studio-site .hero-build-button:focus-visible { outline:2px solid var(--cream);outline-offset:4px; }
@@ -507,3 +500,26 @@ html:has(.studio-site) { background:#f2eee8; }
 .opening-load::before { top:-1rem;left:-.55rem; }
 .opening-load::after { bottom:-.85rem;left:1.05rem;animation-delay:.13s; }
 @keyframes opening-rule { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+.home-hero ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+@media (max-width: 760px) {
+  /* Give the first body section its own layer so it does not change the hero's compositing. */
+  .home-intro { transform: translateZ(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-ready]:not(.is-in, :focus-within) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  [data-reveal][data-reveal-ready].is-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .6s ease, translate .6s ease;
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { articleHref, articles, projectHref, projects } from "../../lib/content";
 
 type Project = (typeof projects)[number];
@@ -16,12 +17,16 @@ export function PageIntro({ label, children, description }: { label: string; chi
 }
 
 export function Photo({ src, alt, sizes, eager }: { src: string; alt: string; sizes: string; eager?: boolean }) {
-  return <Image src={src} alt={alt} sizes={sizes} fill preload={eager} />;
+  return <Image src={src} alt={alt} sizes={eager ? sizes : `auto, ${sizes}`} fill preload={eager} loading={eager ? undefined : "lazy"} />;
 }
 
-export function ProjectCard({ project, number }: { project: Project; number?: number }) {
+function revealProps(index: number | undefined) {
+  return index === undefined ? {} : { "data-reveal": "", style: { "--i": Math.min(4, index) } as CSSProperties };
+}
+
+export function ProjectCard({ project, number, reveal }: { project: Project; number?: number; reveal?: number }) {
   return (
-    <article className="editorial-card" data-project={project.slug}>
+    <article className="editorial-card" data-project={project.slug} {...revealProps(reveal)}>
       <Link href={projectHref(project)} className="card-link">
         <div className="card-photo"><Photo src={project.image} alt={project.alt} sizes="(max-width: 680px) 100vw, 50vw" /></div>
         <div className="card-copy">
@@ -34,9 +39,9 @@ export function ProjectCard({ project, number }: { project: Project; number?: nu
   );
 }
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article, reveal }: { article: Article; reveal?: number }) {
   return (
-    <article className="editorial-card">
+    <article className="editorial-card" {...revealProps(reveal)}>
       <Link href={articleHref(article)} className="card-link">
         <div className="card-photo"><Photo src={article.image} alt={article.alt} sizes="(max-width: 680px) 100vw, 50vw" /></div>
         <div className="card-copy">
