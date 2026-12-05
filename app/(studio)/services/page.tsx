@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {PageIntro,Photo} from "../../../components/studio/Editorial";
+import Drawing from "../../../components/studio/Drawing";
 import {services} from "../../../lib/content";
 
 const description="Architectural design, interiors, landscape and visualization, from the first sketch to a coordinated design.";
@@ -15,14 +16,16 @@ export default function ServicesPage(){
       </li>)}</ul>
     </nav>
     <div className="frame service-edition">
-      {services.map(service => <section key={service.name} id={serviceAnchor(service.name)} className="service-entry">
+      {services.map((service, index) => <section key={service.name} id={serviceAnchor(service.name)} className="service-entry">
         <div className="service-copy">
           <h2>{service.name}</h2>
           <p>{service.text}</p>
           <p className="service-scope"><strong>Deliverables</strong> {service.scope}</p>
           <Link className="text-link" href={`/contact?service=${encodeURIComponent(service.name)}`}>Inquire about {service.name.toLowerCase()}</Link>
         </div>
-        <div className="service-illustration"><Photo src={service.photo.src} alt="" sizes="(max-width: 680px) 100vw, 26vw" /></div>
+        {service.photo
+          ? <div className="service-illustration"><Photo {...service.photo} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
+          : <div className="service-illustration service-linework"><Drawing plan={index % 2 === 0 && index !== 6} /></div>}
       </section>)}
     </div>
   </div>;

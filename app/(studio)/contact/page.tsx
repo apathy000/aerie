@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageIntro, Photo } from "../../../components/studio/Editorial";
 import ConsultationForm from "../../../components/studio/ConsultationForm";
 import InquiryForm from "../../../components/studio/InquiryForm";
-import { projects, specialties } from "../../../lib/content";
+import { contactPhoto, projects, specialties } from "../../../lib/content";
 
 const description = "Send a message or put together a project brief for AERIE.";
 export const metadata: Metadata = { title: "Project Consultation", description, alternates: { canonical: "/contact" } };
@@ -43,7 +43,7 @@ export default async function ContactPage({ searchParams }: Props) {
         </>}
       </div>
       <figure className="contact-portrait">
-        <div className="interior-image"><Photo src="/editorial/retreat.webp" alt="A forest retreat lit from within at dusk" sizes="(max-width: 680px) 100vw, 32vw" /></div>
+        <div className="interior-image"><Photo {...contactPhoto} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
         <figcaption>Horizon Retreat · Architectural concept</figcaption>
       </figure>
     </div>

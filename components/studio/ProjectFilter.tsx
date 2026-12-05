@@ -19,7 +19,7 @@ export default function ProjectFilter(){
     </div>
     <p className="sr-only" role="status">{total} {total === 1 ? "project" : "projects"} shown</p>
     {showFeature && <article className="project-feature">
-      <div className="interior-image"><Photo src={feature.image} alt={feature.alt} sizes="(max-width: 680px) 100vw, 45vw" eager /></div>
+      <div className="interior-image"><Photo src={feature.image} alt={feature.alt} sizes="(max-width: 680px) calc(100vw - 44px), 49vw" slot="modelFeature" /></div>
       <div className="project-feature-copy">
         <p className="eyebrow">{feature.type} · {feature.status}</p>
         <h2>{feature.name}</h2>
@@ -34,10 +34,10 @@ export default function ProjectFilter(){
       {shown.map(project => <article className="editorial-card" data-project={project.slug} key={project.slug}>
         <Link href={projectHref(project)} className="card-link">
           <div className="card-copy">
-            <p className="eyebrow">{project.type} · {project.status}</p>
+            <p className="eyebrow">{project.type} · Concept</p>
             <h3>{project.name}</h3>
           </div>
-          <div className="card-photo"><Photo src={project.image} alt={project.alt} sizes="(max-width: 540px) 100vw, (max-width: 940px) 50vw, 30vw" /></div>
+          <div className="card-photo"><Photo src={project.image} alt={project.alt} sizes="(max-width: 540px) calc(100vw - 44px), (max-width: 940px) 44vw, 29vw" slot="card" /></div>
         </Link>
       </article>)}
     </div>

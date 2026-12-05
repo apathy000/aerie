@@ -506,6 +506,22 @@ html:has(.studio-site) { background:#f2eee8; }
   contain-intrinsic-size: auto 700px;
 }
 
+.footer-top.footer-text {
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 1.5rem;
+  padding-bottom: clamp(28px,4.5vw,62px);
+}
+.footer-top.footer-text h2 { font-size: clamp(2.6rem,5vw,5.2rem); margin: 0 0 .18em; }
+.footer-top.footer-text p { color: var(--muted); max-width: 56ch; }
+.footer-top.footer-text .button { margin: 0; justify-self: start; }
+.menu-linework { display: grid; align-content: center; padding: 7%; color: #cbbb9f; }
+.menu-linework svg { width: 100%; }
+
+@media (max-width: 680px) {
+  .footer-top.footer-text { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 760px) {
   /* Give the first body section its own layer so it does not change the hero's compositing. */
   .home-intro { transform: translateZ(0); }

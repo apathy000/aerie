@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "../lib/photos";
 import localFont from "next/font/local";
 import "./globals.css";
 import { studioDescription } from "../lib/content";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: { default: "AERIE — Architecture & Interiors", template: "%s | AERIE" },
   description: studioDescription,
   robots: { index: isPublicSite, follow: isPublicSite },
-  openGraph: { type: "website", siteName: "AERIE", images: ["/editorial/aether-model.webp"] },
+  openGraph: { type: "website", siteName: "AERIE", images: [photos.aether.src] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

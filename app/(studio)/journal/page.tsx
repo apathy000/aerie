@@ -14,7 +14,7 @@ export default function JournalPage() {
     <div className="frame journal-list">
       <article className="journal-lead">
         <Link href={articleHref(lead)} className="journal-lead-link">
-          <div className="interior-image"><Photo src={lead.image} alt={lead.alt} sizes="(max-width: 680px) 100vw, 50vw" eager /></div>
+          <div className="interior-image"><Photo src={lead.image} alt={lead.alt} sizes="(max-width: 680px) calc(100vw - 44px), 49vw" slot="feature" /></div>
           <div className="journal-lead-copy">
             <p className="eyebrow">Lead story · {lead.topic}</p>
             <h2>{lead.title}</h2>

@@ -3,19 +3,19 @@
 import Link from "next/link";
 import {useRef,useState,type FormEvent} from "react";
 import {architecturalStyles,atmospheres,projectTypes,sizes} from "../../lib/consultation";
-import {materialSamples,editorialImages as photos} from "../../lib/exhibition";
+import {materialSamples} from "../../lib/exhibition";
+import {consultationPhotos} from "../../lib/content";
 import {budgets,validateInquiry} from "../../lib/inquiries";
 import {Photo} from "./Editorial";
 
 const stages=["Project type","Design direction","Materials & size","Budget & location","Contact details","Review"];
-const stylePhotos=[photos.retreat,photos.monolith,photos.pavilion,photos.stair];
-const moodPhotos=[photos.stair,photos.detail,photos.pavilion,photos.interior];
+const {styles:stylePhotos, moods:moodPhotos}=consultationPhotos;
 
-function Choices({name,label,options,photos:images,value,change}:{name:string;label:string;options:readonly string[];photos?:readonly {src:string;alt:string}[];value:string;change:(value:string)=>void}){
+function Choices({name,label,options,photos:images,value,change}:{name:string;label:string;options:readonly string[];photos?:readonly ({src:string;alt:string}|null)[];value:string;change:(value:string)=>void}){
   return <fieldset className="wizard-choices"><legend>{label}</legend><div className={images?"choice-grid image-choices":"choice-grid"}>
     {options.map((option,i)=><label key={option} data-selected={option===value}>
       <input name={name} type="radio" value={option} checked={option===value} onChange={()=>change(option)}/>
-      {images&&<div><Photo {...images[i]} alt="" sizes="(max-width: 560px) 45vw, 20vw"/></div>}
+      {images?.[i] && <div><Photo {...images[i]} sizes="(max-width: 560px) 43vw, 26vw" slot="choice" /></div>}
       <span>{option}</span>
     </label>)}
   </div></fieldset>;

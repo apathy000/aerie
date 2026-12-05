@@ -7,7 +7,8 @@
     "start": "next start",
     "build": "next build --webpack",
     "lint": "eslint app components lib",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:images": "node scripts/check-images.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

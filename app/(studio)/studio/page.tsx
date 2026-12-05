@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {PageIntro,Photo} from "../../../components/studio/Editorial";
 import Drawing from "../../../components/studio/Drawing";
-import {studioDescription} from "../../../lib/content";
+import {studioDescription,studioOpeningPhoto} from "../../../lib/content";
 
 export const metadata:Metadata={title:"Studio",description:studioDescription,alternates:{canonical:"/studio"}};
 
@@ -17,7 +17,7 @@ export default function StudioPage(){
   return <div className="interior-page studio-page">
     <div className="frame studio-opening">
       <PageIntro label="Studio" description={studioDescription}>Look closely. <em>Build with care.</em></PageIntro>
-      <figure className="studio-photograph"><div><Photo src="/editorial/stair.webp" alt="An architectural staircase shaped by afternoon light" sizes="(max-width: 760px) 100vw, 58vw" eager /></div><figcaption>Light, stone and oak · Interior study</figcaption></figure>
+      <figure className="studio-photograph"><div><Photo {...studioOpeningPhoto} sizes="(max-width: 680px) calc(100vw - 44px), 46vw" slot="feature" /></div><figcaption>Light on concrete · Interior reference</figcaption></figure>
       <div className="prose"><p className="eyebrow">Design manifesto</p><h2>Clarity in <em>the everyday.</em></h2><p>Architecture starts with the life around it. We pay attention to a sheltered place to stop, a view found while moving, and the feel of a surface at the end of the day.</p><p>Our aim is to translate those observations into buildings and interiors with clear plans and materials that can age and be repaired.</p><Link href="/process" className="text-link">Explore our methodology</Link></div>
     </div>
     <section className="dark-band"><div className="frame section editorial-split studio-principles">

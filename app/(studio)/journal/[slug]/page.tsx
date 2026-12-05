@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find(item => item.slug === slug);
   if (!article) notFound();
-  return { title: article.title, description: article.summary, alternates: { canonical: articleHref(article) }, openGraph: { type: "article", images: [article.image] } };
+  return { title: article.title, description: article.summary, alternates: { canonical: articleHref(article) }, openGraph: { type: "article", images: [article.cover.src] } };
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -22,7 +22,7 @@ export default async function ArticlePage({ params }: Props) {
   return <article id="journal-article" className="interior-page reading-page journal-article"><ReadingProgress/>
     <div className="frame reading-back"><Link className="text-link" href="/journal">← All journal articles</Link></div>
     <PageIntro label={`Journal / ${article.topic}`} description={article.summary}>{article.title}</PageIntro>
-    <div className="frame wide-figure"><div><Photo src={article.image} alt={article.alt} sizes="100vw" eager /></div></div>
+    <div className="frame wide-figure"><div><Photo {...article.cover} sizes="(max-width: 1100px) 89vw, 1000px" slot="cover" /></div></div>
     <div className="frame article-body prose">
       {article.sections.map(([title, copy], index) => <div key={title}>
         <section><h2>{title}</h2><p>{copy}</p></section>

@@ -173,6 +173,21 @@
 .interior-page .project-closing { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem var(--interior-gap); border-top: 1px solid var(--line); margin-top: var(--interior-gap); padding-block: 1.4rem var(--interior-end); }
 .interior-page .next-project { padding: 0; }
 .interior-page .next-project a { font-size: clamp(2.6rem, 5vw, 5.4rem); }
+.interior-page .wide-figure { max-width: 1000px; }
+.interior-page :is(.contact-portrait, .service-illustration, .process-stages .timeline-art) { max-width: 470px; }
+.interior-page .service-linework { display: grid; align-items: center; padding: 8px 12px; color: #796a55; background: #e8e2d8; }
+.interior-page .service-linework svg { width: 100%; max-height: 100%; }
+.interior-page .process-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12%; }
+.interior-page .process-swatches span { aspect-ratio: 3 / 4; }
+.interior-page .project-views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--interior-gap); }
+.interior-page .project-view { width: 100%; max-width: 470px; }
+.interior-page .project-view[data-lead="true"] { max-width: 1000px; grid-column: 1 / -1; }
+.interior-page .project-view .gallery-image { aspect-ratio: 1.67; animation: none; }
+.interior-page .project-view[data-lead="true"] .gallery-image { height: clamp(195px,34vw,460px); aspect-ratio: auto; }
+.interior-page .project-views .gallery-image img { object-fit: cover; }
+.interior-page .project-views .gallery-modal .gallery-image img { object-fit: contain; }
+.interior-page .project-view figcaption { display: flex; justify-content: space-between; align-items: center; gap: .65rem; }
+.interior-page .project-view figcaption .button { min-height: 44px; padding: .55rem .7rem; }
 
 @media (max-width: 940px) {
   .interior-page :is(.project-grid, .journal-more .card-grid, .service-index ul) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -181,6 +196,7 @@
 }
 
 @media (max-width: 680px) {
+  .interior-page .project-views { grid-template-columns: 1fr; }
   .interior-page :is(.interior-contact-grid, .project-feature, .journal-lead-link, .studio-opening, .project-opening, .process-exhibition, .material-lab, .gallery, .service-entry) { grid-template-columns: minmax(0, 1fr); }
   .interior-page .contact-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .interior-page .contact-portrait .interior-image { aspect-ratio: 1.65; }

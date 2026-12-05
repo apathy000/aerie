@@ -3,6 +3,7 @@
 import {useState} from "react";
 import type {CSSProperties} from "react";
 import {materialSamples} from "../../lib/exhibition";
+import {photos} from "../../lib/photos";
 import {Photo} from "./Editorial";
 
 export default function MaterialLab() {
@@ -29,7 +30,7 @@ export default function MaterialLab() {
       </div>
       <div className="material-preview">
         <div className="material-display" data-oblique={oblique} style={{"--sample":current.color} as CSSProperties}>
-          <div className="sample-plane" key={current.id}><Photo src={`/materials/${current.id}.webp`} alt={`Procedural texture study of ${current.name.toLowerCase()}`} sizes="(max-width: 680px) 75vw, 370px" /></div>
+          <div className="sample-plane" key={current.id}><Photo {...photos[current.id]} sizes="(max-width: 680px) 50vw, 305px" slot="texture" /></div>
         </div>
         <dl className="material-properties">
           <div><dt>Texture and character</dt><dd>{current.note}</dd></div>

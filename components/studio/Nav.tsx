@@ -5,10 +5,12 @@ import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {Photo} from "./Editorial";
 import MagneticLink from "./MagneticLink";
+import Drawing from "./Drawing";
+import { photos } from "../../lib/photos";
 
 export const navigation=[
-  ["Home","/","aether-model"],["Studio","/studio","stair"],["Projects","/projects","retreat"],["Services","/services","monolith"],
-  ["Materials","/materials","detail"],["Process","/process","courtyard"],["Journal","/journal","interior"],["Contact","/contact","pavilion"],
+  ["Home","/",photos.aether],["Studio","/studio",photos.stair],["Projects","/projects",photos.retreat],["Services","/services",photos.monolith],
+  ["Materials","/materials",photos.detail],["Process","/process",photos.courtyard],["Journal","/journal",photos.interior],["Contact","/contact",photos.pavilion],
 ] as const;
 
 function isCurrent(path:string,href:string){return href==="/" ? path===href : (path===href||path.startsWith(href+"/"));}
@@ -44,7 +46,9 @@ export default function Nav() {
           <Link key={href} href={href} aria-current={isCurrent(path,href)?"page":undefined} onClick={()=>dismiss()} onFocus={()=>setPreview(i)} onPointerEnter={()=>setPreview(i)}>
             <span className="eyebrow">{String(i+1).padStart(2,"0")}</span>{label}
           </Link>)}</nav>
-        <div className="menu-preview" aria-hidden="true"><Photo key={preview} src={`/editorial/${navigation[preview][2]}.webp`} alt="" sizes="45vw" /></div>
+        {path === "/projects/aether-house/details" || path === "/projects/aether-house/model"
+          ? <div className="menu-preview" aria-hidden="true"><Photo key={preview} src={navigation[preview][2].src} alt="" sizes="45vw" /></div>
+          : <div className="menu-preview menu-linework" aria-hidden="true"><Drawing plan={preview % 2 === 1} /></div>}
       </div>
     </dialog>
   </>;

@@ -4,9 +4,9 @@ import {ArticleCard,Photo,ProjectCard} from "../../components/studio/Editorial";
 import HeroModel from "../../components/studio/HeroModel";
 import MagneticLink from "../../components/studio/MagneticLink";
 import ParallaxPhoto from "../../components/studio/ParallaxPhoto";
-import {portfolio,services,studioDescription} from "../../lib/content";
-import {journalEdition} from "../../lib/collection";
+import {homeJournal,homeWork,services,studioDescription} from "../../lib/content";
 import {materialSamples,stages} from "../../lib/exhibition";
+import {photos} from "../../lib/photos";
 import Drawing from "../../components/studio/Drawing";
 import Reveal from "../../components/studio/Reveal";
 
@@ -35,7 +35,7 @@ export default function Home(){
 
     <section className="frame section section-rule">
       <div className="section-heading" data-reveal><div><p className="eyebrow">Project index / 01–08</p><h2>Selected <em>work.</em></h2></div><Link className="text-link" href="/projects">View the full collection</Link></div>
-      <div className="card-grid project-grid home-projects">{[0,1,2].map(i=><ProjectCard key={portfolio[i].slug} project={portfolio[i]} number={i+1} reveal={i} />)}</div>
+      <div className="card-grid project-grid home-projects">{homeWork.map(({project}, i)=><ProjectCard key={project.slug} project={project} number={i+1} reveal={i} />)}</div>
     </section>
 
     <section className="dark-band philosophy"><div className="frame section editorial-split">
@@ -44,7 +44,7 @@ export default function Home(){
     </div></section>
 
     <section className="frame section material-feature">
-      <div className="material-highlight">{materialSamples.slice(0,3).map(sample=><div key={sample.id}><Photo src={`/materials/${sample.id}.webp`} alt={`${sample.name} texture study`} sizes="25vw"/></div>)}</div>
+      <div className="material-highlight">{materialSamples.slice(0,3).map(sample=><div key={sample.id}><Photo {...photos[sample.id]} sizes="(max-width: 760px) 25vw, 15vw" slot="texture" /></div>)}</div>
       <div className="prose" data-reveal><p className="eyebrow">Materials / 01</p><h2>In good <em>material.</em></h2><p>Look at grain, tone and texture at a scale where the differences matter. Examine seven surfaces and see where each one works.</p><Link className="text-link" href="/materials">Enter the material laboratory</Link></div>
     </section>
 
@@ -60,7 +60,7 @@ export default function Home(){
 
     <section className="frame section">
       <div className="section-heading" data-reveal><div><p className="eyebrow">Journal</p><h2>Notes from <em>the studio.</em></h2></div><Link className="text-link" href="/journal">Read the journal</Link></div>
-      <div className="card-grid">{journalEdition.slice(0,2).map((article,i)=><ArticleCard key={article.slug} article={article} reveal={i} />)}</div>
+      <div className="card-grid">{homeJournal.map(({article},i)=><ArticleCard key={article.slug} article={article} reveal={i} />)}</div>
     </section>
     <Reveal />
   </>;

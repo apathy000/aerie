@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProjectDetail from "../../../../components/studio/ProjectDetail";
+import ProjectStory from "../../../../components/studio/ProjectStory";
 import { projectHref, projects } from "../../../../lib/content";
 
 const entries = projects.slice(1);
@@ -19,5 +19,5 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = entries.find(item => item.slug === slug);
   if (!project) notFound();
-  return <ProjectDetail project={project} />;
+  return <ProjectStory project={project} />;
 }

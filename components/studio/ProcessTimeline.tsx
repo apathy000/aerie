@@ -1,16 +1,19 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {editorialImages,stages} from "../../lib/exhibition";
+import {materialSamples,stages} from "../../lib/exhibition";
 import {Photo} from "./Editorial";
 import Drawing from "./Drawing";
 
 function StageArt({index}:{index:number}){
-  const {image}=stages[index];
-  if(image==="sketch"||image==="plan") return <Drawing plan={image==="plan"} />;
-  const photo=image==="model"?{src:"/editorial/aether-model.webp",alt:"Aether House axonometric model"}:
-    image==="travertine"?{src:"/materials/travertine.webp",alt:"Honed travertine texture study"}:editorialImages[image];
-  return <Photo {...photo} sizes="(max-width: 680px) 100vw, 24vw" />;
+  const {visual}=stages[index];
+  if (visual === "swatches") {
+    return <div className="process-swatches" role="img" aria-label="Travertine, concrete and oak color samples">
+      {materialSamples.slice(0,3).map(sample => <span key={sample.id} style={{backgroundColor:sample.color}} />)}
+    </div>;
+  }
+  if (typeof visual === "string") return <Drawing plan={visual==="plan"} />;
+  return <Photo {...visual} sizes="(max-width: 680px) calc(100vw - 44px), 24vw" slot="illustration" />;
 }
 
 export default function ProcessTimeline(){
