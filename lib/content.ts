@@ -108,15 +108,22 @@ export function articleHref(article: (typeof articles)[number]) { return `/journ
 
 
 export const homeWork: ReadonlyArray<{ project: (typeof portfolio)[number]; slot: PhotoSlot }> = [
-  { project: portfolio[0], slot: "card" },
+  { project: portfolio[3], slot: "feature" },
   { project: portfolio[1], slot: "card" },
   { project: portfolio[2], slot: "card" },
 ];
 
 export const homeJournal: ReadonlyArray<{ article: (typeof journalEdition)[number]; slot: PhotoSlot }> = [
-  { article: journalEdition[3], slot: "card" },
+  { article: journalEdition[3], slot: "feature" },
   { article: journalEdition[4], slot: "card" },
+  { article: journalEdition[5], slot: "card" },
 ];
+
+export const homeServices = [
+  { title: "Architectural design", summary: "Set the plan, section, and relationship to the site.", href: "/services#architectural-design" },
+  { title: "Interior design", summary: "Shape the light, movement, and surfaces of each room.", href: "/services#interior-design" },
+  { title: "Residential architecture", summary: "Make a home fit the way you live.", href: "/services#residential-architecture" },
+] as const;
 
 export const studioOpeningPhoto = photos.detail;
 export const contactPhoto = photos.retreat;
