@@ -1,0 +1,38 @@
+[
+  {
+    "route": "/",
+    "height_px": 8084,
+    "viewports": 8.98,
+    "frames": 118,
+    "over_33_ms": 48,
+    "over_50_ms": 29,
+    "worst_ms": 566.7
+  },
+  {
+    "route": "/services",
+    "height_px": 3614,
+    "viewports": 4.02,
+    "frames": 56,
+    "over_33_ms": 2,
+    "over_50_ms": 0,
+    "worst_ms": 50
+  },
+  {
+    "route": "/process",
+    "height_px": 3161,
+    "viewports": 3.51,
+    "frames": 46,
+    "over_33_ms": 2,
+    "over_50_ms": 1,
+    "worst_ms": 133.3
+  },
+  {
+    "route": "/projects",
+    "height_px": 2381,
+    "viewports": 2.65,
+    "frames": 27,
+    "over_33_ms": 3,
+    "over_50_ms": 0,
+    "worst_ms": 50
+  }
+]
