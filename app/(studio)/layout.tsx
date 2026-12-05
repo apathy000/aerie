@@ -1,5 +1,6 @@
 import { Footer, Header } from "../../components/studio/Shell";
 import "./studio.css";
+import "./interiors.css";
 
 export default function StudioLayout({ children }: { children: React.ReactNode }) {
   return (

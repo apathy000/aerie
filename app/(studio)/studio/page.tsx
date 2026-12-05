@@ -14,9 +14,9 @@ const principles=[
 ];
 
 export default function StudioPage(){
-  return <>
-    <PageIntro label="Studio" description={studioDescription}>Look closely. <em>Build with care.</em></PageIntro>
-    <div className="frame studio-asymmetry">
+  return <div className="interior-page studio-page">
+    <div className="frame studio-opening">
+      <PageIntro label="Studio" description={studioDescription}>Look closely. <em>Build with care.</em></PageIntro>
       <figure className="studio-photograph"><div><Photo src="/editorial/stair.webp" alt="An architectural staircase shaped by afternoon light" sizes="(max-width: 760px) 100vw, 58vw" eager /></div><figcaption>Light, stone and oak · Interior study</figcaption></figure>
       <div className="prose"><p className="eyebrow">Design manifesto</p><h2>Clarity in <em>the everyday.</em></h2><p>Architecture starts with the life around it. We pay attention to a sheltered place to stop, a view found while moving, and the feel of a surface at the end of the day.</p><p>Our aim is to translate those observations into buildings and interiors with clear plans and materials that can age and be repaired.</p><Link href="/process" className="text-link">Explore our methodology</Link></div>
     </div>
@@ -30,5 +30,5 @@ export default function StudioPage(){
       {team.length>0&&<ul>{team.map(member=><li key={member.name}><strong>{member.name}</strong> · {member.role}</li>)}</ul>}
       <Link href="/contact" className="text-link">Discuss a project</Link></div>
     </section>
-  </>;
+  </div>;
 }

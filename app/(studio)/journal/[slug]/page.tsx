@@ -19,13 +19,15 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const article = articles.find(item => item.slug === slug);
   if (!article) notFound();
-  return <article id="journal-article"><ReadingProgress/>
+  return <article id="journal-article" className="interior-page reading-page journal-article"><ReadingProgress/>
+    <div className="frame reading-back"><Link className="text-link" href="/journal">← All journal articles</Link></div>
     <PageIntro label={`Journal / ${article.topic}`} description={article.summary}>{article.title}</PageIntro>
     <div className="frame wide-figure"><div><Photo src={article.image} alt={article.alt} sizes="100vw" eager /></div></div>
     <div className="frame article-body prose">
-      {"quote" in article&&<blockquote>{String(article.quote)}</blockquote>}
-      {article.sections.map(([title, copy]) => <section key={title}><h2>{title}</h2><p>{copy}</p></section>)}
-      <Link className="text-link" href="/journal">All journal articles</Link>
+      {article.sections.map(([title, copy], index) => <div key={title}>
+        <section><h2>{title}</h2><p>{copy}</p></section>
+        {index === 0 && "quote" in article && <blockquote>{String(article.quote)}</blockquote>}
+      </div>)}
     </div>
   </article>;
 }

@@ -1,22 +1,33 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {PageIntro,Photo} from "../../../components/studio/Editorial";
-import Drawing from "../../../components/studio/Drawing";
 import {services} from "../../../lib/content";
 
 const description="Architectural design, interiors, landscape and visualization, from the first sketch to a coordinated design.";
 export const metadata:Metadata={title:"Services",description,alternates:{canonical:"/services"}};
 
 export default function ServicesPage(){
-  return <>
+  return <div className="interior-page services-page">
     <PageIntro label="Services" description={description}>Ways to <em>work together.</em></PageIntro>
+    <nav className="frame service-index" aria-label="Browse services">
+      <ul>{services.map(service => <li key={service.name}>
+        <a href={`#${serviceAnchor(service.name)}`}><strong>{service.name}</strong><span>{service.scope}</span></a>
+      </li>)}</ul>
+    </nav>
     <div className="frame service-edition">
-      {services.map((service,i)=><section key={service.name} className="service-entry">
-        <div className="service-illustration"><Photo {...service.photo} sizes="(max-width: 760px) 100vw, 50vw" eager={i===0} /></div>
-        <div><p className="eyebrow">Service {String(i+1).padStart(2,"0")}</p><h2>{service.name}</h2><p>{service.text}</p><p className="service-scope">{service.scope}</p><Link className="text-link" href={`/contact?service=${encodeURIComponent(service.name)}`}>Inquire about {service.name.toLowerCase()}</Link>
-          <div className="service-drawing"><Drawing plan={i%2===0}/></div>
+      {services.map(service => <section key={service.name} id={serviceAnchor(service.name)} className="service-entry">
+        <div className="service-copy">
+          <h2>{service.name}</h2>
+          <p>{service.text}</p>
+          <p className="service-scope"><strong>Deliverables</strong> {service.scope}</p>
+          <Link className="text-link" href={`/contact?service=${encodeURIComponent(service.name)}`}>Inquire about {service.name.toLowerCase()}</Link>
         </div>
+        <div className="service-illustration"><Photo src={service.photo.src} alt="" sizes="(max-width: 680px) 100vw, 26vw" /></div>
       </section>)}
     </div>
-  </>;
+  </div>;
+}
+
+function serviceAnchor(name: string) {
+  return name.toLowerCase().replaceAll(" ", "-");
 }

@@ -1,13 +1,32 @@
 import type { Metadata } from "next";
-import { ArticleCard, PageIntro } from "../../../components/studio/Editorial";
+import Link from "next/link";
+import { ArticleCard, PageIntro, Photo } from "../../../components/studio/Editorial";
 import { journalEdition as articles } from "../../../lib/collection";
+import { articleHref } from "../../../lib/content";
 
 const description = "Notes on architecture, material, and landscape from AERIE Studio.";
 export const metadata: Metadata = { title: "Journal", description, alternates: { canonical: "/journal" } };
 
 export default function JournalPage() {
-  return <>
+  const [lead, ...rest] = articles;
+  return <div className="interior-page journal-page">
     <PageIntro label="Journal" description={description}>Notes from <em>the studio.</em></PageIntro>
-    <section className="frame card-grid journal-list" aria-label="Journal articles"><h2 className="sr-only">Browse articles</h2>{articles.map(article => <ArticleCard key={article.slug} article={article} />)}</section>
-  </>;
+    <div className="frame journal-list">
+      <article className="journal-lead">
+        <Link href={articleHref(lead)} className="journal-lead-link">
+          <div className="interior-image"><Photo src={lead.image} alt={lead.alt} sizes="(max-width: 680px) 100vw, 50vw" eager /></div>
+          <div className="journal-lead-copy">
+            <p className="eyebrow">Lead story · {lead.topic}</p>
+            <h2>{lead.title}</h2>
+            <p>{lead.summary}</p>
+            <span className="text-link">Read the story</span>
+          </div>
+        </Link>
+      </article>
+      <section className="journal-more" aria-labelledby="more-stories">
+        <h2 id="more-stories">More from the journal</h2>
+        <div className="card-grid">{rest.map(article => <ArticleCard key={article.slug} article={article} />)}</div>
+      </section>
+    </div>
+  </div>;
 }

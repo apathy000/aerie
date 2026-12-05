@@ -1,6 +1,8 @@
 node_modules/
 /.next/
 /out/
+/output/playwright/
+/.playwright-cli/
 *.tsbuildinfo
 .DS_Store
 next-env.d.ts

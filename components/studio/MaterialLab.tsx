@@ -10,10 +10,6 @@ export default function MaterialLab() {
   const [oblique,setOblique]=useState(false);
   const current=materialSamples[sample];
   return <section className="frame material-lab" aria-label="Material samples">
-    <div className="material-display" data-oblique={oblique} style={{"--sample":current.color} as CSSProperties}>
-      <div className="sample-plane" key={current.id}><Photo src={`/materials/${current.id}.webp`} alt={`Procedural texture study of ${current.name.toLowerCase()}`} sizes="(max-width: 760px) 100vw, 55vw" /></div>
-      <button className="button button-light" type="button" aria-pressed={oblique} onClick={()=>setOblique(!oblique)}>Oblique view</button>
-    </div>
     <div className="material-index">
       <fieldset><legend className="eyebrow">Select a material</legend>
         {materialSamples.map((item,i)=><label key={item.id} className={sample===i?"selected":""}>
@@ -22,11 +18,25 @@ export default function MaterialLab() {
           <span>{item.name}</span>
         </label>)}
       </fieldset>
-      <div className="material-spec" aria-live="polite">
-        <p className="eyebrow">{current.family}</p><h2>{current.name}</h2><p>{current.note}</p>
-        <p><strong>Applications</strong> {current.use}</p>
-      </div>
     </div>
+    <section className="material-spec" aria-labelledby="current-material">
+      <div className="material-heading">
+        <div aria-live="polite" aria-atomic="true">
+          <p className="eyebrow">{current.family}</p>
+          <h2 id="current-material">{current.name}</h2>
+        </div>
+        <button className="button button-outline" type="button" aria-pressed={oblique} onClick={()=>setOblique(!oblique)}>Oblique view</button>
+      </div>
+      <div className="material-preview">
+        <div className="material-display" data-oblique={oblique} style={{"--sample":current.color} as CSSProperties}>
+          <div className="sample-plane" key={current.id}><Photo src={`/materials/${current.id}.webp`} alt={`Procedural texture study of ${current.name.toLowerCase()}`} sizes="(max-width: 680px) 75vw, 370px" /></div>
+        </div>
+        <dl className="material-properties">
+          <div><dt>Texture and character</dt><dd>{current.note}</dd></div>
+          <div><dt>Applications</dt><dd>{current.use}</dd></div>
+        </dl>
+      </div>
+    </section>
     <p className="material-disclaimer">Digital texture studies. Check physical samples for specification.</p>
   </section>;
 }

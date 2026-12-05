@@ -10,7 +10,7 @@ function StageArt({index}:{index:number}){
   if(image==="sketch"||image==="plan") return <Drawing plan={image==="plan"} />;
   const photo=image==="model"?{src:"/editorial/aether-model.webp",alt:"Aether House axonometric model"}:
     image==="travertine"?{src:"/materials/travertine.webp",alt:"Honed travertine texture study"}:editorialImages[image];
-  return <Photo {...photo} sizes="(max-width: 760px) 100vw, 47vw" eager={index===0} />;
+  return <Photo {...photo} sizes="(max-width: 680px) 100vw, 24vw" />;
 }
 
 export default function ProcessTimeline(){
@@ -56,15 +56,26 @@ export default function ProcessTimeline(){
       window.removeEventListener("hashchange", followHash);
     };
   },[reading]);
-  return <section className="frame process-exhibition">
-    <div className="process-tools"><div className="process-jump" aria-label="Jump to a stage">{stages.map((stage,i)=><a aria-label={stage.name} aria-current={i===selected?"step":undefined} key={stage.name} href={`#stage-${i+1}`} onClick={()=>setSelected(i)}>{String(i+1).padStart(2,"0")}</a>)}</div>
-      <button className="button button-outline" aria-pressed={reading} onClick={()=>setReading(!reading)}>Reading mode</button>
+  return <section className="frame process-exhibition" data-reading={reading} aria-label="Design stages">
+    <div className="process-index">
+      <nav aria-label="Jump to a stage">
+        <ol>{stages.map((stage, i) => <li key={stage.name}>
+          <a aria-current={i === selected ? "step" : undefined} href={`#stage-${i+1}`} onClick={() => setSelected(i)}>
+            <span className="eyebrow" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{stage.name}
+          </a>
+        </li>)}</ol>
+      </nav>
+      <button type="button" className="button button-outline" aria-pressed={reading} onClick={() => setReading(!reading)}>Reading mode</button>
     </div>
-    <div className={reading?"timeline reading":"timeline"} data-static={reading}>
-      {!reading&&<div className="timeline-visual"><div className="timeline-art" key={selected}><StageArt index={selected}/></div><p className="eyebrow">{stages[selected].result} · Concept stage</p></div>}
-      <ol ref={list}>{stages.map((stage,i)=><li key={stage.name} id={`stage-${i+1}`}>
-        <p className="eyebrow">Stage {String(i+1).padStart(2,"0")}</p><h2>{stage.name}</h2><p>{stage.text}</p><p className="service-scope">{stage.result}</p>
-      </li>)}</ol>
-    </div>
+    <ol className="process-stages" ref={list}>
+      {stages.map((stage, i) => <li key={stage.name} id={`stage-${i+1}`}>
+        <div className="process-copy">
+          <h2>{stage.name}</h2>
+          <p>{stage.text}</p>
+          <p className="process-output"><strong>Output</strong> {stage.result}</p>
+        </div>
+        {!reading && <div className="timeline-art"><StageArt index={i} /></div>}
+      </li>)}
+    </ol>
   </section>;
 }

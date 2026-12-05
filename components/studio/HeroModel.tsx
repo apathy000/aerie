@@ -17,6 +17,7 @@ export default function HeroModel() {
   const [selected,setSelected]=useState(0);
   const selectedRef=useRef(0);
   const [building,setBuilding]=useState(false);
+  const buildInProgress=useRef(false);
   const [buildComplete,setBuildComplete]=useState(false);
   const [hasBuilt,setHasBuilt]=useState(false);
   const [buildStatus,setBuildStatus]=useState("");
@@ -29,12 +30,17 @@ export default function HeroModel() {
     if(selectedRef.current!==index){selectedRef.current=index;setSelected(index);}
   };
   const setFill=(value:number)=>buildButton.current?.style.setProperty("--build",String(value));
+  function updateBuilding(isBuilding: boolean) {
+    buildInProgress.current = isBuilding;
+    setBuilding(isBuilding);
+  }
+
   const kill=()=>{
     tween.current?.kill();
     tween.current=null;
     fallbackTimers.current.forEach(window.clearTimeout);
     fallbackTimers.current=[];
-    setBuilding(false);
+    updateBuilding(false);
   };
   const pick=(index:number)=>{
     kill();
@@ -47,6 +53,7 @@ export default function HeroModel() {
     tween.current=gsap.to(progress,{current:target,duration:index===4?3.8:1.45,ease:"power2.inOut"});
   };
   const build=()=>{
+    if (buildInProgress.current) return;
     kill();
     setHasBuilt(true);
     setBuildComplete(false);
@@ -57,14 +64,14 @@ export default function HeroModel() {
       progress.current=.71;
       selectStep(chapterAt(progress.current));
       setFill(1);
-      setBuilding(false);
+      updateBuilding(false);
       setBuildComplete(true);
       setBuildStatus("Build complete");
       tween.current=null;
       fallbackTimers.current=[];
     };
     if(reduced){finish();return;}
-    setBuilding(true);
+    updateBuilding(true);
     if(!showLive){
       [1,2,3].forEach((index,i)=>{
         fallbackTimers.current.push(window.setTimeout(()=>{
@@ -144,14 +151,14 @@ export default function HeroModel() {
   <div className="home-model" ref={model} data-night={selected===4}>
     {showIntro&&assetCount<2&&!ready&&<div className="opening-load"><span>AERIE</span><progress max={2} value={assetCount} aria-label="Opening image assets loaded"/><span>{assetCount*50}%</span></div>}
     <div className="home-model-still" data-ready={ready}>
-      <Photo src={`/scene/study-${selected}.webp`} alt={`Original Aether House study — ${chapters[selected].label}`} sizes="(max-width: 760px) 100vw, 60vw" eager />
+      <Photo src={`/scene/study-${selected}.webp`} alt={`Original Aether House study — ${chapters[selected].label}`} sizes="(max-width: 430px) 100vw, (max-width: 900px) 430px, 60vw" eager />
     </div>
     <div className="home-model-live" data-ready={ready} aria-hidden="true">
       {showLive && <Scene progress={progress} reduced={false} onReady={onReady} onLoss={onLoss} paused={paused} effects={false} />}
     </div>
   </div>
   <div className="hero-build-controls">
-    <button ref={buildButton} type="button" className="hero-build-button" data-untouched={!hasBuilt} disabled={building} aria-busy={building} aria-label={building?"Building the house":buildComplete?"Replay build":"Build the house"} onClick={build}>
+    <button ref={buildButton} type="button" className="hero-build-button" data-untouched={!hasBuilt} aria-disabled={building} aria-busy={building} aria-label={building?"Building the house":buildComplete?"Replay build":"Build the house"} onClick={build}>
       <span className="hero-build-icon" aria-hidden="true">▶</span><span>{building?"Building…":buildComplete?"Replay build":"Build the house"}</span>
     </button>
     <span className="sr-only" aria-live="polite">{buildStatus}</span>
