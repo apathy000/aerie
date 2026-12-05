@@ -27,6 +27,7 @@ export const photos = {
   courtyard: editorial("courtyard", 1600, 1068, "center", "cool", "Leafy trees around a paved courtyard between white buildings"),
   courtyardWarm: editorial("courtyard-warm", 1600, 1068, "54% 55%", "warm", "Leafy trees around a paved courtyard between white buildings", "courtyard"),
   detail: editorial("detail", 1600, 2139, "74% 39%", "neutral", "Tall windows lighting a concrete interior beside a dark wall"),
+  commercialWindow: photo("commercial-window", "/editorial/crops/commercial-window.webp", 1200, 830, "72% 41%", "neutral", "Daylight crossing the tall window openings of a concrete interior", "detail"),
   interior: editorial("interior", 1600, 1065, "52% 54%", "warm", "A sunlit living room with timber flooring and a balcony window"),
   landscape: editorial("landscape", 1600, 1067, "center", "cool", "A furnished terrace looking towards a mountain landscape"),
   landscapeWarm: editorial("landscape-warm", 1600, 1067, "52% 40%", "warm", "A furnished terrace looking towards a mountain landscape", "landscape"),

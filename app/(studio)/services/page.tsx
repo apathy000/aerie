@@ -12,7 +12,7 @@ export default function ServicesPage(){
     <PageIntro label="Services" description={description}>Ways to <em>work together.</em></PageIntro>
     <nav className="frame service-index" aria-label="Browse services">
       <ul>{services.map(service => <li key={service.name}>
-        <a href={`#${serviceAnchor(service.name)}`}><strong>{service.name}</strong><span>{service.scope}</span></a>
+        <a href={`#${serviceAnchor(service.name)}`}>{service.name}</a>
       </li>)}</ul>
     </nav>
     <div className="frame service-edition">

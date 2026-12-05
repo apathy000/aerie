@@ -30,6 +30,7 @@ const legacyProjects = [
     setting: "Residential interiors",
     status: "Design concept",
     image: photos.interior.src,
+    materials: "Natural oak · Black marble",
     alt: photos.interior.alt,
     description: "An interior concept organized around daylight, quiet thresholds, and the tactile grain of natural materials.",
     body: "Stillwater imagines a home in which the perimeter carries the light and the center offers retreat. Joinery gives storage a single, continuous expression. The palette is held deliberately close so the texture of wood, stone, and cloth can register as light changes through the day.",
@@ -46,6 +47,7 @@ const legacyProjects = [
     setting: "Sheltered landscape",
     status: "Design concept",
     image: photos.courtyardWarm.src,
+    materials: "Board-formed concrete · Limestone",
     alt: photos.courtyardWarm.alt,
     description: "A residential concept that pulls daylight and planted space into the center of the plan.",
     body: "Rooms turn toward a planted central court. The layout creates shorter views at the entrance and long diagonal views once inside. Thickened walls hold storage and seating while helping the rooms retain a sense of shelter.",
@@ -96,7 +98,7 @@ export const services = [
   {name:"Architectural design",text:"Plans and sections that respond to the place, people and brief. We develop the agreed idea through coordinated design decisions.",scope:"Concept plans · Spatial strategy · Design development",photo:photos.monolith},
   {name:"Interior design",text:"A room-by-room approach to light, movement, joinery and finishes. We test the details people touch, use and maintain.",scope:"Space planning · Finish palettes · Lighting and joinery",photo:photos.stair},
   {name:"Residential architecture",text:"New homes, additions and renovations shaped by daily rituals and landscape. We consider how rooms can adapt as those rituals change.",scope:"New homes · Extensions · Adaptive layouts",photo:null},
-  {name:"Commercial architecture",text:"Clear, legible spaces for gathering, working and welcoming visitors. We develop options against the operational brief.",scope:"Workplaces · Hospitality concepts · Visitor circulation",photo:photos.detail},
+  {name:"Commercial architecture",text:"Clear, legible spaces for gathering, working and welcoming visitors. We develop options against the operational brief.",scope:"Workplaces · Hospitality concepts · Visitor circulation",photo:photos.commercialWindow},
   {name:"Landscape architecture",text:"Connections to the ground, shade, planting and water, coordinated with the building and relevant specialists.",scope:"Site layout · Planting concepts · Exterior thresholds",photo:null},
   {name:"Architectural visualization",text:"Models and images that explain material, volume and light at the points a project needs a decision.",scope:"Massing models · Lighting studies · Concept imagery",photo:null},
   {name:"Concept development",text:"Focused early design work for a brief or site. We compare options and make the assumptions behind them visible.",scope:"Site appraisal · Design options · Early brief",photo:null},
@@ -142,3 +144,23 @@ export const footerCopy = {
   "/journal": { title: "Have a site in mind?", text: "Start with a conversation about what you see there." },
   "/privacy": { title: "Get in touch with the studio.", text: "Use the contact page for project inquiries or a privacy question." },
 } as const;
+
+const materialTerms = {
+  travertine: "travertine",
+  concrete: "concrete",
+  oak: "oak",
+  marble: "marble",
+  steel: "steel",
+  glass: "glass",
+  limestone: "limestone",
+} as const;
+
+export function projectMaterials(project: (typeof projects)[number]) {
+  const specification = project.materials.toLowerCase();
+  return (Object.keys(materialTerms) as Array<keyof typeof materialTerms>)
+    .filter(id => specification.includes(materialTerms[id]));
+}
+
+export function materialHref(id: keyof typeof materialTerms) {
+  return `/materials?sample=${id}`;
+}

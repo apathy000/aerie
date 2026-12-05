@@ -1,15 +1,18 @@
 "use client";
 
 import {useState} from "react";
+import Link from "next/link";
 import type {CSSProperties} from "react";
 import {materialSamples} from "../../lib/exhibition";
 import {photos} from "../../lib/photos";
+import { projectHref, projectMaterials, projects } from "../../lib/content";
 import {Photo} from "./Editorial";
 
-export default function MaterialLab() {
-  const [sample,select]=useState(0);
+export default function MaterialLab({ initialIndex }: { initialIndex: number }) {
+  const [sample,select]=useState(initialIndex);
   const [oblique,setOblique]=useState(false);
   const current=materialSamples[sample];
+  const uses = projects.filter(project => projectMaterials(project).includes(current.id)).slice(0, 3);
   return <section className="frame material-lab" aria-label="Material samples">
     <div className="material-index">
       <fieldset><legend className="eyebrow">Select a material</legend>
@@ -35,6 +38,7 @@ export default function MaterialLab() {
         <dl className="material-properties">
           <div><dt>Texture and character</dt><dd>{current.note}</dd></div>
           <div><dt>Applications</dt><dd>{current.use}</dd></div>
+          <div><dt>Used in:</dt><dd className="material-projects">{uses.map(project => <Link key={project.slug} href={projectHref(project)} className="text-link">{project.name}</Link>)}</dd></div>
         </dl>
       </div>
     </section>

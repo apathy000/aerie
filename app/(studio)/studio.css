@@ -354,8 +354,6 @@ html:has(.studio-site) { background:#f2eee8; }
 .timeline li .service-scope { margin-top:.75rem; }
 .timeline.reading { display:block;max-width:66ch; }
 .timeline.reading li { padding:1.65rem 0; }
-.reading-progress { position:fixed;left:0;right:0;top:0;height:3px;z-index:9;pointer-events:none; }
-.reading-progress > div { height:100%;background:#846b4e;transform:scaleX(0);transform-origin:left; }
 .article-body blockquote { font:400 italic clamp(2.4rem,5.2vw,5.15rem)/.99 var(--display);margin:0 0 3.25rem;border-left:2px solid var(--bronze);padding-left:clamp(1rem,4vw,3rem); }
 
 .contact-opening { display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:1rem;padding:0 var(--edge); }

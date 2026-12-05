@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro, Photo } from "../../../../components/studio/Editorial";
-import ReadingProgress from "../../../../components/studio/ReadingProgress";
 import { articleHref, articles } from "../../../../lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +18,8 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const article = articles.find(item => item.slug === slug);
   if (!article) notFound();
-  return <article id="journal-article" className="interior-page reading-page journal-article"><ReadingProgress/>
+  const next = articles[(articles.indexOf(article) + 1) % articles.length];
+  return <article id="journal-article" className="interior-page reading-page journal-article">
     <div className="frame reading-back"><Link className="text-link" href="/journal">← All journal articles</Link></div>
     <PageIntro label={`Journal / ${article.topic}`} description={article.summary}>{article.title}</PageIntro>
     <div className="frame wide-figure"><div><Photo {...article.cover} sizes="(max-width: 1100px) 89vw, 1000px" slot="cover" /></div></div>
@@ -28,6 +28,10 @@ export default async function ArticlePage({ params }: Props) {
         <section><h2>{title}</h2><p>{copy}</p></section>
         {index === 0 && "quote" in article && <blockquote>{String(article.quote)}</blockquote>}
       </div>)}
+      <div className="next-article">
+        <p className="eyebrow">Next article</p>
+        <Link href={articleHref(next)}>{next.title}</Link>
+      </div>
     </div>
   </article>;
 }

@@ -5,7 +5,7 @@ import { Photo } from "./Editorial";
 
 type View = { src: string; alt: string; caption: string };
 
-export default function ProjectViews({ views }: { views: readonly View[] }) {
+export default function ProjectViews({ views, notes }: { views: readonly View[]; notes: readonly [string, string][] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [index, setIndex] = useState(0);
@@ -23,15 +23,18 @@ export default function ProjectViews({ views }: { views: readonly View[] }) {
   }
 
   return <section className="project-views" aria-label="Project reference images">
-    {views.map((view, i) => <figure className="project-view" data-lead={i === 0} key={view.src}>
-      <div className="gallery-image">
-        <Photo {...view} sizes={i === 0 ? "(max-width: 1100px) 89vw, 1000px" : "(max-width: 680px) calc(100vw - 44px), 470px"} slot={i === 0 ? "cover" : "illustration"} />
-      </div>
-      <figcaption>
-        <span>{view.caption}</span>
-        <button className="button button-outline" type="button" aria-haspopup="dialog" onClick={event => expand(event, i)} aria-label={`Fullscreen view ${i + 1}`}>Fullscreen</button>
-      </figcaption>
-    </figure>)}
+    {views.map((view, i) => <article className="project-view-row" data-lead={i === 0} key={view.src}>
+      <figure className="project-view" data-lead={i === 0}>
+        <div className="gallery-image">
+          <Photo {...view} sizes={i === 0 ? "(max-width: 1100px) 89vw, 1000px" : "(max-width: 680px) calc(100vw - 44px), 470px"} slot={i === 0 ? "cover" : "illustration"} />
+        </div>
+        <figcaption>
+          <span>{view.caption}</span>
+          <button className="button button-outline" type="button" aria-haspopup="dialog" onClick={event => expand(event, i)} aria-label={`Fullscreen view ${i + 1}`}>Fullscreen</button>
+        </figcaption>
+      </figure>
+      {notes[i - 1] && <div className="project-view-note"><h2>{notes[i - 1][0]}</h2><p>{notes[i - 1][1]}</p></div>}
+    </article>)}
     <dialog ref={dialog} className="gallery-modal" aria-label="Fullscreen project gallery"
       onClose={() => { setOpen(false); trigger.current?.focus(); }}
       onKeyDown={event => {

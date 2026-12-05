@@ -48,3 +48,42 @@ const entries = [
     ["Design for the next use","Keep common wear parts accessible and record how the assemblies come apart. A suitable bay, floor-to-floor height or service route can make later adaptation less wasteful."]]},
 ] satisfies Array<{slug:string;title:string;topic:string;photo:keyof typeof photos;cover:keyof typeof photos;summary:string;quote:string;sections:string[][]}>;
 export const journalEdition = entries.map(({photo,cover,...entry})=>({...entry,image:photos[photo].src,alt:photos[photo].alt,cover:photos[cover]}));
+
+export const projectNotes: Record<string, readonly [string, string][]> = {
+  "the-still-house": [
+    ["A slower arrival", "A darker arrival hall gives the eye time to adjust before the morning light opens into the living spaces."],
+    ["One continuous edge", "Carry the oak storage wall through the thresholds so the doors, cupboards, and passage share a single rhythm."],
+  ],
+  "monolith-residence": [
+    ["Hold the entrance in shade", "A deep opening makes a sheltered pause between the exposed rock and the interior."],
+    ["Size the opening from inside", "Set each reveal by the view and the amount of sun needed from a seat or a standing position."],
+  ],
+  "casa-forma": [
+    ["Give the stair a room", "Let the stair share light with the rooms on either level through a tall window and carefully placed openings."],
+    ["Measure the light on each landing", "Keep the finishes close in tone so that a change in light, height, or enclosure marks the transition."],
+  ],
+  "horizon-retreat": [
+    ["Follow a contour", "Carry a low roof along the slope. Leave room between the building and the tree line."],
+    ["Let floors meet the hill", "Step the floor where the ground falls away, so each room can open naturally to a different level of the site."],
+  ],
+  "olive-house": [
+    ["Start with established trees", "Use existing canopy to locate the pauses and shaded thresholds along the walk."],
+    ["Open the garden to rain", "Break paved terraces with planted, porous ground that changes with the seasons."],
+  ],
+  "the-glass-pavilion": [
+    ["Sit low in the meadow", "Hold the floor close to the ground and extend the roof to make a shaded threshold."],
+    ["Give the glass a solid edge", "Group service spaces in an opaque bay to keep the main room open and legible."],
+  ],
+  "terra-residence": [
+    ["Descend in short landings", "Break the slope into small terraces and use low walls to mark each change in level."],
+    ["Vary the degree of shelter", "Give the arrival court a protected edge and open the lower terrace to the longest view."],
+  ],
+  "stillwater-interior": [
+    ["Put daylight at the perimeter", "Keep the rooms along the windows open and give the center of the plan a quieter character."],
+    ["Let finishes age together", "Use continuous oak joinery and small honed marble accents, with accessible edges for repair."],
+  ],
+  "courtyard-house": [
+    ["Bring daylight into the plan", "Open each principal room to the planted court so greenery stays visible from the center of the home."],
+    ["Make the walls useful", "Use the deeper concrete and stone edges for seating and storage beside the courtyard."],
+  ],
+};
