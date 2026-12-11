@@ -11,6 +11,7 @@ import {photos} from "../../lib/photos";
 import Drawing from "../../components/studio/Drawing";
 
 export const metadata:Metadata={title:{absolute:"AERIE — Beyond Space. Beyond Form."},alternates:{canonical:"/"}};
+const serviceDrawings = ["section", "plan", "elevation"] as const;
 
 export default function Home(){
   const [{project:flagship}, ...secondary] = homeWork;
@@ -61,7 +62,7 @@ export default function Home(){
       <div className="frame">
         <div className="section-heading" data-reveal><h2>From site <em>to interior.</em></h2><Link className="text-link" href="/services">All services</Link></div>
         <div className="home-service-grid">{homeServices.map((service, i) => <article key={service.title} data-reveal style={{ "--i": i } as CSSProperties}>
-          <div className="home-service-art"><Drawing plan={i === 1} /></div>
+          <div className="home-service-art"><Drawing variant={serviceDrawings[i]} /></div>
           <div><h3>{service.title}</h3><p>{service.summary}</p><Link href={service.href} className="text-link" aria-label={`Explore ${service.title.toLowerCase()}`}>Explore service</Link></div>
         </article>)}</div>
       </div>

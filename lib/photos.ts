@@ -30,7 +30,7 @@ export const photos = {
   commercialWindow: photo("commercial-window", "/editorial/crops/commercial-window.webp", 1200, 830, "72% 41%", "neutral", "Daylight crossing the tall window openings of a concrete interior", "detail"),
   interior: editorial("interior", 1600, 1065, "52% 54%", "warm", "A sunlit living room with timber flooring and a balcony window"),
   landscape: editorial("landscape", 1600, 1067, "center", "cool", "A furnished terrace looking towards a mountain landscape"),
-  landscapeWarm: editorial("landscape-warm", 1600, 1067, "52% 40%", "warm", "A furnished terrace looking towards a mountain landscape", "landscape"),
+  landscapeWarm: editorial("landscape-warm", 1600, 1067, "52% 8%", "warm", "A furnished terrace looking towards a mountain landscape", "landscape"),
   monolith: editorial("monolith", 764, 508, "52% 50%", "warm", "A board-formed concrete house with a deep entrance shadow and a rocky foreground"),
   pavilion: editorial("pavilion", 764, 508, "51% 56%", "warm", "A lit glass pavilion seen through trees at dusk"),
   retreat: editorial("retreat", 764, 508, "62% 50%", "warm", "A low stone and glass house with warm lights above a forested mountain slope"),

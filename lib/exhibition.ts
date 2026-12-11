@@ -11,11 +11,11 @@ export const materialSamples = [
 ] as const;
 
 export const stages = [
-  {name:"Discovery",text:"Start with the routines, requirements, budget and tradeoffs that will shape the commission.",result:"Written brief",visual:"plan"},
+  {name:"Discovery",text:"Start with the routines, requirements, budget and tradeoffs that will shape the commission.",result:"Written brief",visual:"site"},
   {name:"Research",text:"Walk the site, trace sun and circulation, and locate the constraints worth testing early.",result:"Site observations and context",visual:photos.courtyardWarm},
   {name:"Sketch",text:"Compare a small set of spatial ideas in loose drawings and sections, while changes are still easy to make.",result:"Initial design sketches",visual:"section"},
   {name:"Blueprint",text:"Develop the chosen relationships into coordinated concept plans and sections.",result:"Schematic drawings",visual:"plan"},
-  {name:"3D Model",text:"Test the volume, daylight and views from different points of approach.",result:"Spatial model",visual:"section"},
+  {name:"3D Model",text:"Test the volume, daylight and views from different points of approach.",result:"Spatial model",visual:"axon"},
   {name:"Material Selection",text:"Bring samples together in daylight and check tone, touch, care and repair.",result:"Material palette",visual:"swatches"},
   {name:"Final Architecture",text:"Review the proposal as a whole and agree the next documents and specialists required for delivery.",result:"Design proposal",visual:photos.retreat},
 ] as const;

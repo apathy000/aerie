@@ -12,7 +12,7 @@ function StageArt({index}:{index:number}){
       {materialSamples.slice(0,3).map(sample => <span key={sample.id} style={{backgroundColor:sample.color}} />)}
     </div>;
   }
-  if (typeof visual === "string") return <Drawing plan={visual==="plan"} />;
+  if (typeof visual === "string") return <Drawing variant={visual} />;
   return <Photo {...visual} sizes="(max-width: 680px) calc(100vw - 44px), 24vw" slot="illustration" />;
 }
 

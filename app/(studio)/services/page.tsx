@@ -1,8 +1,16 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {PageIntro,Photo} from "../../../components/studio/Editorial";
-import Drawing from "../../../components/studio/Drawing";
+import Drawing, {type DrawingVariant} from "../../../components/studio/Drawing";
 import {services} from "../../../lib/content";
+
+/* One distinct drawing per service that has no photograph. */
+const serviceDrawings: Record<string, DrawingVariant> = {
+  "Residential architecture": "elevation",
+  "Landscape architecture": "site",
+  "Architectural visualization": "axon",
+  "Concept development": "options",
+};
 
 const description="Architectural design, interiors, landscape and visualization, from the first sketch to a coordinated design.";
 export const metadata:Metadata={title:"Services",description,alternates:{canonical:"/services"}};
@@ -16,7 +24,7 @@ export default function ServicesPage(){
       </li>)}</ul>
     </nav>
     <div className="frame service-edition">
-      {services.map((service, index) => <section key={service.name} id={serviceAnchor(service.name)} className="service-entry">
+      {services.map(service => <section key={service.name} id={serviceAnchor(service.name)} className="service-entry">
         <div className="service-copy">
           <h2>{service.name}</h2>
           <p>{service.text}</p>
@@ -25,7 +33,7 @@ export default function ServicesPage(){
         </div>
         {service.photo
           ? <div className="service-illustration" data-reveal><Photo {...service.photo} sizes="(max-width: 680px) calc(100vw - 44px), 32vw" slot="illustration" /></div>
-          : <div className="service-illustration service-linework" data-reveal><Drawing plan={index % 2 === 0 && index !== 6} /></div>}
+          : <div className="service-illustration service-linework" data-reveal><Drawing variant={serviceDrawings[service.name]} /></div>}
       </section>)}
     </div>
   </div>;
